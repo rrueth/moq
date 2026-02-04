@@ -84,10 +84,10 @@ impl Cluster {
 	// For a given auth token, return the origin that should be used for the session.
 	pub fn subscriber(&self, token: &AuthToken) -> Option<OriginConsumer> {
 		// These broadcasts will be served to the session (when it subscribes).
-		// If this is a cluster node, then only publish our primary broadcasts.
-		// Otherwise publish everything.
+		// For cluster nodes, publish secondary broadcasts (from other cluster nodes).
+		// For regular clients, publish everything (combined).
 		let subscribe_origin = match token.cluster {
-			true => &self.primary,
+			true => &self.secondary,
 			false => &self.combined,
 		};
 
