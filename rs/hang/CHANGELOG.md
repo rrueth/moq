@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0](https://github.com/moq-dev/moq/compare/hang-v0.12.0...hang-v0.13.0) - 2026-02-04
+
+### Other
+
+- Remove priority from the catalog ([#905](https://github.com/moq-dev/moq/pull/905))
+
 ## [0.12.0](https://github.com/moq-dev/moq/compare/hang-v0.11.0...hang-v0.12.0) - 2026-02-03
 
 ### Other
