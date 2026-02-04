@@ -65,5 +65,9 @@ tls.disable_verify = true
 # `just auth-key` will populate this file.
 key = "dev/root.jwk"
 
-# Allow anonymous publishing and subscribing for this prefix.
-public = "anon"
+# NOTE: Cannot have both key and public configured together in newer moq-relay
+# public = "anon"
+
+[iroh]
+# Disable iroh for local testing
+enabled = false

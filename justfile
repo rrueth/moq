@@ -68,6 +68,32 @@ leaf: auth-token
 	# Run the leaf server with a special configuration file.
 	cargo run --bin moq-relay -- dev/leaf.toml
 
+# Run a second localhost leaf server (port 4445), connecting to the root server.
+leaf2: auth-token
+	# Run the second leaf server with its configuration file.
+	cargo run --bin moq-relay -- dev/leaf2.toml
+
+# Run a cluster with 2 leaf nodes for testing leaf-to-leaf communication.
+# This is useful for testing the cluster subscriber() bug fix.
+cluster2:
+	# Generate auth tokens if needed
+	@just auth-token
+
+	# Build the Rust packages so `cargo run` has a head start.
+	cargo build --bin moq-relay --bin moq-clock
+
+	# Run root + 2 leaves, then publish clock to leaf1 and subscribe from leaf2
+	bun run concurrently --kill-others --names root,leaf1,leaf2,pub,sub --prefix-colors auto \
+		"just root" \
+		"sleep 1 && just leaf" \
+		"sleep 2 && just leaf2" \
+		"sleep 4 && just clock publish http://localhost:4444/demo?jwt=$(cat dev/demo-cli.jwt)" \
+		"sleep 5 && just clock subscribe http://localhost:4445/demo?jwt=$(cat dev/demo-cli.jwt)"
+
+# Test the cluster subscriber() bug with a standalone script
+test-cluster-bug:
+	./dev/test-cluster-bug.sh
+
 # Generate a random secret key for authentication.
 # By default, this uses HMAC-SHA256, so it's symmetric.
 # If some one wants to contribute, public/private key pairs would be nice.
